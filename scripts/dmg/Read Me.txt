@@ -1,0 +1,39 @@
+Luma
+A calmer Mac starts here.
+====================================
+
+INSTALL
+1. Drag "Luma" onto the Applications folder in this window.
+2. Open Luma from Applications.
+
+The first time, macOS may say it can't check Luma for malicious software.
+This build isn't notarized by Apple yet. Open System Settings > Privacy &
+Security, scroll down, and click "Open Anyway" next to Luma. You only need
+to do this once.
+
+PERMISSIONS
+None. Luma doesn't need Accessibility or Screen Recording access. macOS asks
+once whether Luma may show notifications.
+
+USING LUMA
+- Overview: how your Mac is doing, in plain words, and which apps are worth
+  a review.
+- Review Background Apps: see what's running with no window or Dock icon and
+  why each app is listed. Untick anything you want to keep, then confirm.
+  Each app is asked to quit normally, so it can save. Nothing is force quit.
+  Apps you're using, your tools, security software and macOS are always
+  protected.
+- What If (flask button): see what would happen without closing anything.
+- Right-click any app > Always Protect: keep it running, always.
+- Luma in the menu bar > Quick Review: the same, without opening the window.
+
+Luma never promises a faster Mac. It shows real figures, and the memory used
+by background apps is always an estimate.
+
+PRIVACY
+Everything stays on your Mac. No network access, no analytics, no telemetry.
+
+UNINSTALL
+Double-click "Uninstall.command" in this window. Or drag Luma to the Bin,
+then delete ~/Library/Application Support/Luma.
+If you turned on "Open at login", turn it off in Luma's Settings first.
