@@ -1,153 +1,391 @@
-<p align="center"><img src="Documentation/icon_1024.png" width="128" alt="Luma icon"></p>
+<p align="center"><img src="Documentation/icon_1024.png" width="128" alt="Luma app icon"></p>
 
 <h1 align="center">Luma</h1>
 
-<p align="center"><b>A calmer Mac starts here.</b></p>
+<p align="center"><b>A calmer Mac starts here.</b><br>
+A native macOS background activity manager, built with Swift and SwiftUI.</p>
 
-<p align="center"><img src="Documentation/screenshots/overview_dark.png" width="760" alt="Luma's Overview: a plain-language status, memory in use, and the apps running in the background"></p>
-
-## Your Mac isn't slow. It's just doing too much.
-
-Background apps quietly use your Mac's resources and stay running long after you've stopped needing them. Updaters, sync helpers and menu bar utilities you forgot you had all add up.
-
-Luma helps you **see what's running**, **keep what matters**, and **close what doesn't**. Every step is yours to approve.
-
-- **Know where you stand.** One clear sentence tells you how your Mac is doing, based on what macOS itself reports. When everything's fine, Luma says so.
-- **See what's running in the background,** and why each app is listed.
-- **Keep what matters.** Anything with a window open, anything in your Dock, your tools, your security software and macOS itself are protected automatically. Add your own favourites to **Always Protect**.
-- **Close the rest on your terms.** Review the list, untick anything you want to keep, then confirm. Apps are asked to quit normally so they can save. Nothing is ever force quit.
-- **Try it first.** Turn on **What If** to see exactly what would happen without closing anything.
-
-Luma won't promise you a faster Mac. Closing apps you don't need can give memory back to the apps you're using, but how much depends on what's running and how macOS manages it. Luma shows the real numbers, before and after.
-
-## Install
-
-1. Open **`Luma-1.0.0.dmg`**.
-2. Drag **Luma** onto **Applications**.
-3. Open Luma from Applications.
-
-**The first time you open it**, macOS may say it can't check the app for malicious software. This build isn't notarized by Apple yet (see [Signing](#signing-and-gatekeeper)). Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
-
-**Requirements:** macOS 14 Sonoma or later, on Apple silicon or Intel. On macOS 26 and later Luma uses Liquid Glass; earlier versions get the standard translucent look.
-
-**Permissions:** none. Luma doesn't need Accessibility or Screen Recording access. macOS asks once whether Luma may show notifications.
-
-## How Luma works
-
-Luma has four places:
-
-| | |
-| --- | --- |
-| **Overview** | How your Mac is doing right now, how much memory is in use, and which apps are worth a review. Open **Memory Details** for the full breakdown. |
-| **Background Apps** | Everything running with no window and no Dock icon, with the reason it's listed and how much memory it uses. Right-click the column header for PID and CPU. |
-| **Protected Apps** | Everything Luma will never close, and why. |
-| **Activity** | What you've reviewed and closed, with memory measured before and after. It stays on your Mac. |
-
-Settings (⌘,) has your appearance (dark by default, or light, or match your Mac), the Always Protect list, privacy details and What If.
-
-**The menu bar.** Luma's ring in the menu bar shows the same status at a glance and offers **Quick Review**: the same list and the same confirmation, without opening the window.
-
-### What Luma protects automatically
-
-An app is never closed if any of these is true:
-
-- It has a window on screen, or it's in the Dock (even when hidden or minimised).
-- It's the app you're using.
-- It's part of macOS.
-- It's an essential tool: password managers, VPNs, security software; audio, display, keyboard, mouse and battery utilities; terminals, code editors, Docker, Xcode.
-- It's running inside a terminal (your dev servers keep running).
-- It belongs to a protected app (helpers, or apps it started).
-- You added it to **Always Protect**.
-
-Everything else with no window and no Dock icon is listed for review:
-
-- **Helpers with no window**: updaters, sync services, crash reporters.
-- **Apps that may have a menu bar icon.** macOS doesn't tell other apps which menu bar icon belongs to which app, so Luma says so instead of guessing.
-
-Many background apps are useful. Luma lists them so you can decide. It doesn't decide for you.
-
-### Keyboard shortcuts
-
-| Shortcut | Action |
-| --- | --- |
-| ⇧⌘⌫ | Review Background Apps… |
-| ⌘R | Check again |
-| ⇧⌘W | What If on or off |
-| ⌘1 – ⌘4 | Overview, Background Apps, Protected Apps, Activity |
-| ⌘, | Settings |
-
-### About the numbers
-
-Memory figures come from macOS and match Activity Monitor. The memory shown next to background apps is an **estimate** of what they use right now. macOS may keep, compress or immediately reuse memory, so closing apps never frees an exact amount. After you close apps, Luma shows the *measured* change.
-
-### Command line
-
-```bash
-/Applications/Luma.app/Contents/MacOS/Luma --what-if          # readable report
-/Applications/Luma.app/Contents/MacOS/Luma --what-if --json   # JSON
-```
-
-This is read-only. It prints what a review would list, then exits without closing anything.
-
-## Privacy
-
-Everything stays on your Mac. Luma has no network code, no analytics and no telemetry. It reads which apps are running, how much memory and CPU they use, and whether they have a window on screen. It never reads window titles or contents.
-
-## Uninstall
-
-Double-click **Uninstall.command** in the DMG. Or do it by hand:
-
-1. If you turned on **Open at login** in Settings, turn it off. Then quit Luma.
-2. Drag Luma from Applications to the Bin.
-3. Delete `~/Library/Application Support/Luma` (your Always Protect list and activity).
-4. Optionally, run `defaults delete local.luma.Luma` to remove the preferences.
-
-Nothing else is installed: no daemons, no helpers, and no login items unless you turn one on.
-
-## Limitations
-
-- **Menu bar icons can't be matched to apps.** macOS draws them and doesn't say who owns which, so Luma labels these apps honestly instead.
-- **Only apps are listed.** Plain Unix daemons and command-line tools never appear, by design. That's also what keeps system services out of reach.
-- **Some helpers start again on their own.** Updaters managed by `launchd` may relaunch soon after they quit. That's set by the app's developer. Turn it off in the app's own settings, or in System Settings → General → Login Items & Extensions.
-- **Apps can decline to quit**, for example while asking you to save. Luma reports this and never forces them.
+<p align="center"><img src="Documentation/screenshots/overview_dark.png" width="760" alt="Luma's Overview in dark mode: a plain-language status, memory in use, and the apps running in the background"></p>
 
 ---
 
-## For developers
+## About Luma
 
-Requires Xcode 16 or later. Built and tested with Xcode 27.2.
+> **Your Mac isn't slow. It's just doing too much.**
+
+Background apps quietly use your Mac's resources and keep running long after you need them. Updaters, sync services, crash reporters and menu bar helpers start on their own, and you can't see most of them: they have no window and no Dock icon.
+
+Luma shows you what's running in the background, explains why each app is listed, and helps you close what you don't need. Apps you're using, your tools and macOS itself are protected.
+
+**How Luma differs from "RAM cleaners"**
+
+| Traditional memory cleaners | Luma |
+| --- | --- |
+| Promise faster performance or "freed" gigabytes | Makes no performance promises; shows measured figures and labels estimates as estimates |
+| Close or purge things automatically | Never closes anything without your confirmation |
+| Force-quit processes | Asks apps to quit normally, so they can save first; never force quits |
+| Treat everything in the background as waste | Protects apps in use, essential tools and macOS, and lets you protect anything else |
+
+macOS already manages memory well. Luma adds visibility and control. It doesn't replace the system's memory management.
+
+## Contents
+
+- [Key features](#key-features)
+- [Screenshots](#screenshots)
+- [Compatibility](#compatibility)
+- [Installation](#installation)
+- [Privacy and security](#privacy-and-security)
+- [Safety philosophy](#safety-philosophy)
+- [How it works](#how-it-works)
+- [Project structure](#project-structure)
+- [Development](#development)
+- [Contributing](#contributing)
+- [Roadmap](#roadmap)
+- [Enjoying Luma?](#-enjoying-luma)
+- [License and ownership](#license-and-ownership)
+
+## Key features
+
+Everything in this section is implemented in the current code, and covered by the test suite or checked in the running app (see [Documentation/TEST_REPORT.md](Documentation/TEST_REPORT.md)).
+
+| Feature | What it does |
+| --- | --- |
+| **Plain-language status** | The Overview opens with one sentence based on macOS's own memory-pressure level, for example *"Your Mac is doing just fine."* or *"Memory is in high demand."* It never describes the Mac as fine when macOS reports pressure. |
+| **Background app detection** | Lists every app with no window on screen and no Dock icon. Each app shows its icon, memory and the reason it's listed: *Helper with no window* or *May have a menu bar icon*. |
+| **Protected apps** | Apps in use, essential tools and macOS are never offered for closing. The Protected Apps section shows each one and the reason it's protected. |
+| **Review Background Apps** | Opens a list of background apps. You untick what you want to keep, confirm, and get a summary. Each app is checked again right before closing. |
+| **Quit a single app** | Quit one background app from its row (hover, or right-click), with a confirmation. |
+| **Menu bar and Quick Review** | A menu bar item shows the status at a glance and offers Quick Review: the same list and confirmation, without opening the window. It sends a notification with the result. |
+| **What If** | A simulation mode (flask button, or ⇧⌘W). Reviews and quits only report what *would* happen; nothing is closed. |
+| **Memory statistics** | Memory in use, available memory, memory pressure, and an Activity Monitor–style breakdown (app, wired, compressed, cached, swap) under **Memory Details**. |
+| **Always Protect** | Your own list of apps that are never closed. Add apps with a file picker or from the running apps. Matched by bundle identifier. Entries stay until you remove them. |
+| **Activity** | A local history of checks, closes, quits and What If results, with memory measured before and about 2 seconds after. |
+| **Appearance** | Dark by default; Light or Match System in Settings. Liquid Glass on macOS 26 and later. |
+| **Command-line report** | `Luma --what-if` (add `--json` for JSON) prints a read-only report of what a review would list, then exits. |
+| **Offline and private** | No network code, no accounts, no analytics, no telemetry. |
+
+## Screenshots
+
+| | |
+| --- | --- |
+| **Overview (dark)**<br><img src="Documentation/screenshots/overview_dark.png" width="420" alt="Overview, dark appearance"> | **Overview (light)**<br><img src="Documentation/screenshots/overview_light.png" width="420" alt="Overview, light appearance"> |
+| **Background Apps**<br><img src="Documentation/screenshots/background_dark.png" width="420" alt="Background Apps table with the reason each app is listed"> | **Review before closing**<br><img src="Documentation/screenshots/review_dark.png" width="420" alt="Review sheet listing background apps with checkboxes"> |
+| **Protected Apps**<br><img src="Documentation/screenshots/protected_dark.png" width="420" alt="Protected Apps grouped by reason"> | **Activity**<br><img src="Documentation/screenshots/activity_dark.png" width="420" alt="Activity history with a What If entry"> |
+| **Settings**<br><img src="Documentation/screenshots/settings_dark.png" width="420" alt="Settings window, General tab"> | **Menu bar panel**<br>*Screenshot not available yet.* To add one, save it as `Documentation/screenshots/menubar_dark.png` and replace this cell. |
+
+The screenshots were taken on a development Mac, so the app lists show the apps that happened to be running there.
+
+## Compatibility
+
+### macOS versions
+
+The app and its package target **macOS 14.0** (`MACOSX_DEPLOYMENT_TARGET = 14.0`, `platforms: [.macOS(.v14)]`). It has only been tested on macOS 27.2.1.
+
+| macOS version | Status | Notes |
+| --- | --- | --- |
+| macOS 27 | **Tested** (27.2.1) | Full Liquid Glass interface |
+| macOS 26 Tahoe | Supported, not yet tested on 26 itself | Liquid Glass APIs are enabled from macOS 26 (`#available(macOS 26, *)`) |
+| macOS 15 Sequoia | Supported by the deployment target, not tested | Standard translucent materials instead of Liquid Glass |
+| macOS 14 Sonoma | Minimum version, not tested | Material fallbacks; the refresh icon pulses instead of rotating |
+| macOS 13 and earlier | Not supported | Below the deployment target |
+
+**Recommended:** macOS 26 or later, for the Liquid Glass interface.
+
+### Hardware and architecture
+
+Release builds made with `scripts/build.sh` are **universal binaries**: one app with `arm64` and `x86_64` slices. The script checks for both with `lipo` and stops if either is missing.
+
+| Architecture | Status |
+| --- | --- |
+| Apple silicon (arm64) | Built and **tested** on an M1 Mac |
+| Apple silicon M2, M3, M4 and later | Runs the same `arm64` slice; not tested on each chip |
+| Intel (x86_64) | Built. The `x86_64` slice was run under Rosetta 2 (command-line report), not on Intel hardware |
+| Universal binary | **Yes**, verified with `lipo -archs`: `x86_64 arm64` |
+
+## Installation
+
+### Option 1: DMG
+
+> **No release has been published yet.** When one is, it will be on the [Releases page](https://github.com/ravindudanthanarayana/luma/releases). Until then, build the DMG yourself with `scripts/build.sh` (see below). It appears at `dist/Luma-1.0.0.dmg`.
+
+1. Open the Luma DMG.
+2. Drag **Luma** into **Applications**.
+3. Open Luma from Applications.
+4. **The first time only:** builds are currently ad-hoc signed, not notarized by Apple, so macOS may say it can't check the app. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+5. Allow notifications if you'd like a summary after Quick Review. This is optional, and it's the only permission Luma asks for.
+
+To uninstall, double-click **Uninstall.command** in the DMG, or delete the app and `~/Library/Application Support/Luma`.
+
+### Option 2: Build from source
+
+**Requirements**
+
+- macOS 14 or later.
+- Xcode 16 or later. The project uses Xcode 16's synchronized folder format. Developed with Xcode 27.2.
+- Swift 6: the project uses Swift 6 language mode and `swift-tools-version: 6.0`. Developed with Swift 6.4.2.
+- No third-party dependencies.
 
 ```bash
-scripts/build.sh              # tests, universal Release build, then dist/Luma-<version>.dmg
-scripts/build.sh --skip-tests
+git clone https://github.com/ravindudanthanarayana/luma.git
+cd luma
+open Luma.xcodeproj        # choose the "Luma" scheme and press ⌘R
 ```
 
-You can also open `Luma.xcodeproj` and use ⌘R to run or ⌘U to test, or run `cd Packages/LumaKit && swift test`.
-
-```
-Luma.xcodeproj       Xcode project (app target and shared scheme)
-Luma/                SwiftUI app: entry point, views, brand, assets
-Packages/LumaKit/    Swift package: models, system monitors, protection rules,
-                     status, termination, persistence and app state, plus tests
-scripts/             build.sh, make_icon.swift, and the DMG extras
-Documentation/       architecture, test report, screenshots
-```
-
-See [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md) and [Documentation/TEST_REPORT.md](Documentation/TEST_REPORT.md).
-
-### Signing and Gatekeeper
-
-Without credentials, the build script **ad-hoc signs** the app. It runs on the Mac that built it; on other Macs, people approve it once (Privacy & Security → Open Anyway). To make a build that opens normally everywhere, sign it with a Developer ID and notarize it:
+Or from the command line:
 
 ```bash
-xcrun notarytool store-credentials my-notary-profile   # once
+# Debug build
+xcodebuild -project Luma.xcodeproj -scheme Luma -configuration Debug build
+
+# Tests, a universal Release build, signing, then dist/Luma-<version>.dmg
+scripts/build.sh
+```
+
+`scripts/build.sh` signs ad-hoc by default. To sign with a Developer ID and notarize, set `DEVELOPER_ID` and `NOTARY_PROFILE`:
+
+```bash
+xcrun notarytool store-credentials my-notary-profile    # once
 DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=my-notary-profile scripts/build.sh
 ```
 
-### Before distribution
+## Privacy and security
 
-"Luma" is a working name. Before you publish, check that the trademark, domain and App Store name are available, and replace the placeholder bundle ID `local.luma.Luma` with one for a domain you control. See [LICENSING.md](LICENSING.md).
+- **No telemetry, no network access.** Luma contains no networking code and sends nothing anywhere.
+- **Minimal data, kept locally.** Your Always Protect list and Activity are stored as `whitelist.json` and `history.json` in `~/Library/Application Support/Luma`. Preferences go in the standard preferences file for `local.luma.Luma`.
+- **What Luma reads:** which apps are running, their memory and CPU use, their parent processes, and whether they have a window on screen (owner, size and layer only). It never reads window titles or contents.
+- **No administrator rights.** Luma runs as a normal user app. It installs no daemons or helpers and uses only public macOS APIs.
+- **Permissions:**
 
-## License
+  | Permission | Requested? | Why |
+  | --- | --- | --- |
+  | Notifications | Yes, the first time Quick Review sends a result | To tell you what Quick Review did. You can turn notifications off in Settings. |
+  | Open at login | Only if you turn it on in Settings | Registers Luma with `SMAppService`. macOS may show a login-item notice. |
+  | Accessibility, Screen Recording | **No** | Not needed. The window list Luma reads doesn't require them. |
 
-No licence has been chosen yet. See [LICENSING.md](LICENSING.md).
+- **Hardened runtime** is on. The app isn't sandboxed, because the sandbox doesn't allow reading other processes' details or asking other apps to quit.
+
+## Safety philosophy
+
+Luma assumes that **most background apps are there for a reason**. It never closes an app on its own initiative.
+
+1. **Protected automatically.** An app is never offered for closing if:
+   - it has a window on screen;
+   - it's in the Dock (even when hidden or minimised);
+   - it's the app you're using;
+   - it's part of macOS (`com.apple.*` or a system path);
+   - it's an essential tool: password managers, VPNs, security software; audio, display, input and battery utilities; terminals, editors, Docker, Xcode;
+   - it's running inside a terminal session;
+   - it belongs to, or was started by, a protected app.
+2. **Your Always Protect list.** Add any app, and Luma leaves it alone permanently. Entries are never removed automatically.
+3. **You confirm first.** Every close goes through a review list, a confirmation dialog, or the Quick Review alert. You can turn the Quick Review alert off in Settings; doing so is your standing consent.
+4. **Checked again at the last moment.** Just before closing, Luma rescans. Anything that opened a window or became protected in the meantime is skipped.
+5. **Graceful quit only.** Apps are asked to quit normally (`NSRunningApplication.terminate()`) and given 5 seconds. An app that declines, for example to ask about unsaved work, is reported, not forced. An optional, off-by-default setting sends one `SIGTERM`. Luma never uses `SIGKILL` or force quit.
+6. **Guards against mistakes.** Luma refuses to act on PID 1, on itself, on `com.apple.*` apps or on system paths. It checks the bundle ID and launch date so a reused process ID can't redirect a quit to a different app.
+7. **What If.** Try any action in simulation first.
+
+**Limitations to know about**
+
+- macOS doesn't tell other apps which menu bar icon belongs to which app. Apps that may have one are labelled honestly (*May have a menu bar icon*) instead of guessed at.
+- Only apps that macOS registers as applications are listed. Command-line tools and Unix daemons never appear, by design.
+- Some helpers managed by `launchd` relaunch on their own after quitting. That behaviour is set by their developers.
+- Memory figures next to background apps are **estimates**. macOS may keep, compress or reuse memory, so closing apps never frees an exact amount. After a close, Luma shows the *measured* change.
+
+## How it works
+
+Luma is split into two parts:
+
+- **LumaKit** is a Swift package with all the logic. It has no UI code and is unit-tested with mocks.
+- **The app target** holds the SwiftUI views and the AppKit glue.
+
+```mermaid
+flowchart LR
+    subgraph System["macOS (public APIs)"]
+        WS["NSWorkspace /<br>NSRunningApplication"]
+        PROC["libproc<br>(processes, footprint, CPU)"]
+        CG["CGWindowList<br>(on-screen windows)"]
+        MACH["Mach host_statistics64<br>+ sysctl (memory, pressure)"]
+    end
+    subgraph Kit["LumaKit"]
+        SCAN["ApplicationScanner"]
+        PM["ProtectionManager<br>(pure classification)"]
+        STATUS["SystemStatus"]
+        MODEL["AppModel<br>(@Observable state)"]
+        TERM["ApplicationTerminator<br>(graceful quit)"]
+        STORE["JSON stores<br>(Always Protect, Activity)"]
+    end
+    subgraph App["Luma app (SwiftUI + AppKit)"]
+        UI["Window · Menu bar · Settings"]
+    end
+    WS --> SCAN
+    PROC --> SCAN
+    CG --> SCAN
+    MACH --> SCAN
+    SCAN --> PM --> MODEL
+    MODEL --> STATUS --> UI
+    MODEL <--> UI
+    UI -- "you confirm" --> MODEL --> TERM --> WS
+    MODEL <--> STORE
+```
+
+**Technologies:**
+
+- Swift 6 with strict concurrency
+- SwiftUI, with AppKit where needed
+- `NSWorkspace` and `NSRunningApplication`
+- `libproc`: `proc_listallpids`, `proc_pidinfo`, `proc_pid_rusage`
+- `CGWindowListCopyWindowInfo`
+- Mach `host_statistics64`, plus the `vm.swapusage` and `kern.memorystatus_vm_pressure_level` sysctls
+- UserNotifications and ServiceManagement
+- Persistence: JSON files and `UserDefaults`; no database
+
+**What happens during a scan**
+
+1. **Read.** Running apps, all processes, the on-screen window list and memory statistics are read in parallel, mostly off the main thread.
+2. **Classify.** `ProtectionManager` applies the protection rules and spreads protection to related processes until nothing changes. It returns each app as either *protected* (with its reasons) or *background*, and sums memory over each app's helper processes.
+3. **Summarise.** `SystemStatus` turns memory pressure and the review count into the Overview's sentence.
+4. **Refresh only when visible.** Automatic refresh runs only while the window is visible or the menu bar panel is open (every 5 seconds by default). It stops when the window is hidden, covered or closed.
+5. **Close.** After you confirm, Luma rescans, skips anything newly protected, and asks the rest to quit in parallel. It measures memory about 2 seconds later and records the result in Activity.
+
+More detail is in [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md).
+
+## Project structure
+
+```
+luma/
+├── Luma.xcodeproj/                  Xcode project and shared "Luma" scheme (runs LumaKit tests on ⌘U)
+├── Luma/                            The app target
+│   ├── App/                         Entry point (LumaApp), menus, app delegate, --what-if report
+│   ├── Views/
+│   │   ├── Overview/                Status, summary tiles, background preview, Memory Details
+│   │   ├── BackgroundApps/          Background Apps table
+│   │   ├── ProtectedApps/           Protected Apps table
+│   │   ├── History/                 Activity
+│   │   ├── Purge/                   Review → progress → summary sheet
+│   │   ├── MenuBar/                 Menu bar panel and Quick Review
+│   │   ├── Settings/                Settings window (tabs)
+│   │   └── Components/              Brand, Liquid Glass helpers, memory ring, formatting, actions
+│   └── Resources/Assets.xcassets    App icon and accent colour
+├── Packages/LumaKit/                Swift package: all logic, no UI
+│   ├── Sources/LumaKit/
+│   │   ├── Controllers/AppModel.swift     App state, refresh, review and quit workflows
+│   │   ├── Models/                        Apps, processes, memory, rules, status, activity records
+│   │   └── Services/                      Scanner, monitors, protection, terminator, persistence, settings
+│   └── Tests/LumaKitTests/          Unit and integration tests (mock system and throwaway fixture apps)
+├── scripts/
+│   ├── build.sh                     Test → universal Release build → sign → DMG (→ optional notarization)
+│   ├── make_icon.swift              Draws the app icon
+│   └── dmg/                         Read Me and Uninstall.command included in the DMG
+├── Documentation/
+│   ├── ARCHITECTURE.md              Design and data flow
+│   ├── TEST_REPORT.md               What was tested, how, and what wasn't
+│   ├── icon_1024.png
+│   └── screenshots/
+├── .github/                         Issue and pull request templates
+├── CONTRIBUTING.md                  How to contribute
+├── LICENSING.md                     Licence status and provenance
+└── README.md
+```
+
+## Development
+
+### Prerequisites
+
+macOS 14 or later and Xcode 16 or later, as listed under [Build from source](#option-2-build-from-source). There are no package dependencies to install.
+
+### Build and run
+
+```bash
+open Luma.xcodeproj                                   # ⌘R to run
+xcodebuild -project Luma.xcodeproj -scheme Luma build  # or from the terminal
+```
+
+### Run the tests
+
+```bash
+cd Packages/LumaKit && swift test                      # 66 tests in 8 suites
+# or
+xcodebuild test -project Luma.xcodeproj -scheme Luma   # same tests via Xcode (⌘U)
+```
+
+The tests use a mock system for the logic. The termination tests compile small throwaway apps at test time and close **only those**. No test touches your own running apps.
+
+### Code expectations
+
+- Swift 6 language mode with strict concurrency; no new warnings.
+- Logic belongs in `LumaKit`, behind its existing protocols, with tests. Views stay thin.
+- No third-party dependencies, private APIs, network access or telemetry.
+- Never close an app without explicit confirmation, and never force quit.
+- User-facing text stays plain and calm, and never promises speed or freed memory.
+
+## Contributing
+
+**Luma is open to contributions.** Bug reports, ideas, documentation fixes and code are all welcome.
+
+| I want to… | How |
+| --- | --- |
+| Report a bug | Open a [bug report](https://github.com/ravindudanthanarayana/luma/issues/new?template=bug_report.md) with your macOS version, your Mac's chip, the steps and what you expected |
+| Suggest a feature | Open a [feature request](https://github.com/ravindudanthanarayana/luma/issues/new?template=feature_request.md) that describes the problem you'd like solved |
+| Contribute code | Read **[CONTRIBUTING.md](CONTRIBUTING.md)**, open an issue to agree the approach, then send a pull request |
+| Report a security problem | Don't post details publicly; see [Security](CONTRIBUTING.md#security) |
+
+Good first areas: testing on macOS 14, 15 and 26 or on an Intel Mac, adding a menu bar screenshot, and improving the documentation.
+
+Every change should keep Luma's promises: nothing closes without the user's confirmation, nothing is force quit, nothing leaves the Mac, and no text promises speed or freed memory.
+
+> **Licence note:** Luma doesn't have an open-source licence file yet (see [License and ownership](#license-and-ownership)). Until one is added, the terms for reusing the code, and for contributions, aren't formally defined.
+
+## Roadmap
+
+**Completed**
+
+- [x] Background app detection, with a reason for each app
+- [x] Automatic protection rules, including protection spread across related processes
+- [x] Review → confirm → summary flow, with a re-check before closing
+- [x] Quitting a single app
+- [x] Menu bar panel with Quick Review and notifications
+- [x] What If simulation mode
+- [x] Memory statistics and memory pressure
+- [x] Plain-language Overview status
+- [x] Always Protect list (persistent)
+- [x] Activity history
+- [x] Dark (default) and light appearance; Liquid Glass with fallbacks
+- [x] `--what-if` command-line report (text and JSON)
+- [x] Universal Release build and DMG packaging script
+- [x] 66 automated tests
+
+**In progress**
+
+- [ ] First public release. The DMG builds and verifies locally, but no GitHub Release has been published.
+
+**Planned**
+
+- [ ] Choose a licence and add a `LICENSE` file
+- [ ] Developer ID signing and Apple notarization for releases
+- [ ] Replace the placeholder bundle identifier `local.luma.Luma`
+- [ ] Test on macOS 14, 15 and 26, and on Intel hardware
+- [ ] Menu bar panel screenshot
+- [ ] Issue labels and a code of conduct for contributors
+
+<div align="center">
+
+## ⭐ Enjoying Luma?
+
+If Luma makes your Mac experience a little better, consider giving the project a star on GitHub.<br>
+It genuinely means a lot, and it helps others discover Luma too.
+
+<a href="https://github.com/ravindudanthanarayana/luma"><img src="https://img.shields.io/badge/Star_Luma_on_GitHub-3C6FD9?style=for-the-badge&logo=github&logoColor=white" alt="Star Luma on GitHub"></a>
+&nbsp;
+<a href="https://github.com/ravindudanthanarayana/luma"><img src="https://img.shields.io/github/stars/ravindudanthanarayana/luma?style=for-the-badge&label=stars&color=2b2b2f&labelColor=1c1c1e" alt="GitHub stars"></a>
+
+<sub>Thanks for being part of the journey. 💙</sub>
+
+</div>
+
+---
+
+## License and ownership
+
+**No licence has been chosen yet**, and the repository has no `LICENSE` file. Until one is added, the default copyright rules apply: you may view the code on GitHub, but you have no permission to copy, change or redistribute it. [LICENSING.md](LICENSING.md) describes the current status and how a licence will be added.
+
+- **Third-party code:** none. Luma links only to Apple's system frameworks, so no third-party notices are required.
+- **Name:** "Luma" is a working product name. Trademark, domain and App Store availability haven't been checked.
