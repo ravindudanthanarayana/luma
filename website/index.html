@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luma: A calmer Mac starts here</title>
+  <meta name="description" content="Luma is a native macOS app that shows what’s running in the background, protects what matters, and helps you close what you don’t need. Private, free of telemetry, and always your call.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://ravindudanthanarayana.github.io/luma/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Luma">
+  <meta property="og:title" content="Luma: Your Mac isn’t slow. It’s just doing too much.">
+  <meta property="og:description" content="See what’s running in the background, keep what matters, and close what doesn’t. A native macOS app.">
+  <meta property="og:url" content="https://ravindudanthanarayana.github.io/luma/">
+  <meta property="og:image" content="https://ravindudanthanarayana.github.io/luma/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Luma app icon next to the words: Your Mac isn’t slow. It’s just doing too much.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/img/overview-dark-1400.jpg"
+        imagesrcset="assets/img/overview-dark-800.jpg 800w, assets/img/overview-dark-1400.jpg 1400w" imagesizes="(min-width: 1200px) 1100px, 92vw">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    // Opt in to entrance animations before first paint; fall back to visible content if main.js doesn't load.
+    (function (d) {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        d.classList.add("js");
+        setTimeout(function () { if (!window.lumaReady) d.classList.remove("js"); }, 2500);
+      }
+    })(document.documentElement);
+  </script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="./" aria-label="Luma home">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.935 4.238A8 8 0 1 0 19.762 10.065"/><circle cx="17.657" cy="6.343" r="1.9"/></svg>
+        <span>Luma</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#download" class="nav-cta">Download</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow intro">Luma for Mac</p>
+        <h1 id="hero-title" class="display intro">Your Mac isn’t slow.<br> It’s just doing too&nbsp;much.</h1>
+        <p class="lede intro">Luma helps you understand what’s running in the background, identify applications you no longer need, and manage your Mac’s background activity with confidence.</p>
+        <div class="actions intro">
+          <a class="button primary" href="#download">Download Luma</a>
+          <a class="button ghost" href="#features">Explore Features</a>
+        </div>
+      </div>
+      <figure class="shot hero-shot intro">
+        <img src="assets/img/overview-dark-1400.jpg"
+             srcset="assets/img/overview-dark-800.jpg 800w, assets/img/overview-dark-1400.jpg 1400w"
+             sizes="(min-width: 1200px) 1100px, 92vw" width="1400" height="933"
+             alt="Luma’s Overview in dark mode. It says “Memory is in high demand. 6 applications are running in the background,” with a Review Background Apps button, memory in use, and a list of background apps."
+             fetchpriority="high">
+      </figure>
+    </section>
+
+    <!-- Story -->
+    <section class="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 id="story-title" class="headline reveal">More running apps. More unnecessary activity.</h2>
+        <p class="body-lg reveal">Updaters, sync services and helpers start on their own and keep running long after you’ve finished with them. Most have no window and no Dock icon, so you never see them.</p>
+        <p class="body-lg reveal">Luma shows you what they are, why they’re there, and lets you decide what stays.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features" aria-label="Features">
+      <article class="feature">
+        <div class="wrap feature-text">
+          <h2 class="headline reveal">See what’s really running.</h2>
+          <p class="body-lg reveal">Every app working in the background, with no window and no Dock icon, in one list. Each one tells you why it’s there and how much memory it’s using.</p>
+        </div>
+        <figure class="shot reveal">
+          <img src="assets/img/background-dark-1400.jpg" srcset="assets/img/background-dark-800.jpg 800w, assets/img/background-dark-1400.jpg 1400w"
+               sizes="(min-width: 1200px) 1100px, 92vw" width="1400" height="933" loading="lazy" decoding="async"
+               alt="The Background Apps table listing six apps, each with the reason it’s listed, its memory use, and whether it’s suggested for closing.">
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="wrap feature-text">
+          <h2 class="headline reveal">Close what you don’t need.<br> Keep what you do.</h2>
+          <p class="body-lg reveal">Review the list, untick anything you want to keep, and confirm. Each app is asked to quit normally so it can save first. Nothing is ever force quit.</p>
+        </div>
+        <figure class="shot reveal">
+          <img src="assets/img/review-dark-1400.jpg" srcset="assets/img/review-dark-800.jpg 800w, assets/img/review-dark-1400.jpg 1400w"
+               sizes="(min-width: 1200px) 1100px, 92vw" width="1400" height="933" loading="lazy" decoding="async"
+               alt="The review sheet: “Review 6 background apps”, with a checkbox for each app, the memory they use, and Cancel and Close 6 Apps buttons.">
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="wrap feature-text">
+          <h2 class="headline reveal">Protected by default.</h2>
+          <p class="body-lg reveal">Apps you’re using, your tools, your security software and macOS itself are never offered for closing. Add anything else to Always Protect.</p>
+        </div>
+        <figure class="shot reveal">
+          <img src="assets/img/protected-dark-1400.jpg" srcset="assets/img/protected-dark-800.jpg 800w, assets/img/protected-dark-1400.jpg 1400w"
+               sizes="(min-width: 1200px) 1100px, 92vw" width="1400" height="933" loading="lazy" decoding="async"
+               alt="The Protected Apps table, grouped under In Use, with reasons such as “Has a window on screen” and “Started by Creative Cloud”.">
+        </figure>
+      </article>
+
+      <article class="feature">
+        <div class="wrap feature-text">
+          <h2 class="headline reveal">Your Mac, in one sentence.</h2>
+          <p class="body-lg reveal">A plain-language status based on macOS’s own memory pressure, with memory in use and what’s worth a review. Dark or light, the details are there when you want them.</p>
+        </div>
+        <figure class="shot light reveal">
+          <img src="assets/img/overview-light-1400.jpg" srcset="assets/img/overview-light-800.jpg 800w, assets/img/overview-light-1400.jpg 1400w"
+               sizes="(min-width: 1200px) 1100px, 92vw" width="1400" height="933" loading="lazy" decoding="async"
+               alt="Luma’s Overview in light mode, with the memory status, a memory ring, summary figures and the background apps list.">
+        </figure>
+      </article>
+
+      <div class="wrap">
+        <ul class="trio" aria-label="More features">
+          <li class="reveal">
+            <h3>Quick Review</h3>
+            <p>Luma lives in your menu bar too. Review background apps without opening the window, with the same list and the same confirmation.</p>
+          </li>
+          <li class="reveal">
+            <h3>What If</h3>
+            <p>See exactly what would happen before anything closes. Turn it on, review, and nothing is touched.</p>
+          </li>
+          <li class="reveal">
+            <h3>Activity</h3>
+            <p>A record of what you reviewed and closed, with memory measured before and after. It stays on your Mac.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy" aria-labelledby="privacy-title">
+      <div class="wrap narrow center">
+        <h2 id="privacy-title" class="headline reveal">Nothing leaves your Mac.</h2>
+        <p class="body-lg reveal">No accounts, no analytics, no network access. Luma needs no special permissions, and it never reads window titles or contents.</p>
+      </div>
+    </section>
+
+    <!-- Compatibility -->
+    <section id="compatibility" class="compat" aria-labelledby="compat-title">
+      <div class="wrap">
+        <h2 id="compat-title" class="headline reveal">Made for your Mac.</h2>
+        <dl class="specs reveal">
+          <div><dt>macOS</dt><dd>macOS 14 Sonoma or later. Liquid Glass on macOS 26 and later.</dd></div>
+          <div><dt>Apple silicon</dt><dd>Runs natively on M1 and later.</dd></div>
+          <div><dt>Intel</dt><dd>Runs natively on Intel Macs that support macOS 14.</dd></div>
+          <div><dt>One download</dt><dd>A single universal app for both.</dd></div>
+        </dl>
+        <p class="footnote reveal">Tested on macOS 27 with Apple silicon. Earlier macOS versions and Intel Macs are supported by the build but haven’t been tested on that hardware yet.</p>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="download" aria-labelledby="download-title">
+      <div class="wrap narrow center">
+        <img class="app-icon reveal" src="assets/icons/luma-256.png" width="128" height="128" alt="" loading="lazy" decoding="async">
+        <h2 id="download-title" class="headline reveal">A better way to manage what’s running on your&nbsp;Mac.</h2>
+        <p class="body-lg reveal">Take a clearer look at your Mac’s background activity with&nbsp;Luma.</p>
+        <div class="actions center reveal">
+          <a class="button primary large" href="https://github.com/ravindudanthanarayana/luma/releases/latest/download/Luma.dmg">Download for macOS</a>
+        </div>
+        <p class="meta reveal">Version <span data-version>1.0.0</span> · macOS 14 or later · Apple silicon and Intel · <a href="https://github.com/ravindudanthanarayana/luma/releases">All releases</a></p>
+      </div>
+
+      <div class="wrap install" aria-labelledby="install-title">
+        <h3 id="install-title" class="reveal">Installing Luma</h3>
+        <ol class="steps reveal">
+          <li><span class="num" aria-hidden="true">1</span><div><strong>Open Luma.dmg</strong><p>Drag Luma into your Applications folder.</p></div></li>
+          <li><span class="num" aria-hidden="true">2</span><div><strong>Open Luma</strong><p>The first time, macOS says <em>“Luma” Not Opened</em>. Click <strong>Done</strong>.</p></div></li>
+          <li><span class="num" aria-hidden="true">3</span><div><strong>Allow it once</strong><p>Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong>. Luma opens normally from then on.</p></div></li>
+        </ol>
+        <p class="note reveal">Luma is an independent app distributed through GitHub rather than notarized by Apple, so macOS asks you to confirm it once. Only allow a copy you downloaded from the <a href="https://github.com/ravindudanthanarayana/luma/releases">official Luma releases page</a>. <a href="https://github.com/ravindudanthanarayana/luma#installation">Full installation guide</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="star reveal">Enjoying Luma? <a href="https://github.com/ravindudanthanarayana/luma">Give the project a star on GitHub</a>. It helps more Mac users discover it.</p>
+      <div class="footer-row">
+        <a class="brand" href="#top" aria-label="Luma, back to top">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.935 4.238A8 8 0 1 0 19.762 10.065"/><circle cx="17.657" cy="6.343" r="1.9"/></svg>
+          <span>Luma</span>
+        </a>
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="https://github.com/ravindudanthanarayana/luma">GitHub</a></li>
+            <li><a href="https://github.com/ravindudanthanarayana/luma/releases">Releases</a></li>
+            <li><a href="https://github.com/ravindudanthanarayana/luma#readme">Documentation</a></li>
+            <li><a href="https://github.com/ravindudanthanarayana/luma#privacy-and-security">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="fine">A calmer Mac starts here.</p>
+    </div>
+  </footer>
+</body>
+</html>

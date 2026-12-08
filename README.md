@@ -3,6 +3,7 @@
 <h1 align="center">Luma</h1>
 
 <p align="center"><b>A calmer Mac starts here.</b><br>
+<a href="https://ravindudanthanarayana.github.io/luma/">Website</a> · <a href="https://github.com/ravindudanthanarayana/luma/releases/latest/download/Luma.dmg">Download for macOS</a><br>
 A native macOS background activity manager, built with Swift and SwiftUI.</p>
 
 <p align="center"><img src="Documentation/screenshots/overview_dark.png" width="760" alt="Luma's Overview in dark mode: a plain-language status, memory in use, and the apps running in the background"></p>
@@ -92,12 +93,12 @@ Release builds made with `scripts/build.sh` are **universal binaries**: one app 
 
 ## Installation
 
-> **Looking for `Luma-1.0.0.dmg`?** It isn't in the repository's file list. Installers are attached to [**Releases**](https://github.com/ravindudanthanarayana/luma/releases) instead. If that page is empty, no release has been published yet; use [Option B](#option-b-make-the-installer-yourself) to make the installer on your own Mac. It takes about five minutes.
+> **Looking for the installer?** It isn't in the repository's file list. It's attached to each [**Release**](https://github.com/ravindudanthanarayana/luma/releases). The direct link to the newest version is always **[Luma.dmg](https://github.com/ravindudanthanarayana/luma/releases/latest/download/Luma.dmg)**.
 
 | Your situation | Use |
 | --- | --- |
-| There's a release on the Releases page | [Option A: Download and install](#option-a-download-and-install) |
-| No release yet, or you'd rather build it yourself | [Option B: Make the installer yourself](#option-b-make-the-installer-yourself) |
+| You just want to use Luma | [Option A: Download and install](#option-a-download-and-install) |
+| You'd rather build it yourself | [Option B: Make the installer yourself](#option-b-make-the-installer-yourself) |
 | You're a developer and want to run it from Xcode | [Option C: Run from Xcode](#option-c-run-from-xcode) |
 
 Luma needs **macOS 14 Sonoma or later**, and runs on Apple silicon and Intel Macs.
@@ -106,20 +107,22 @@ Luma needs **macOS 14 Sonoma or later**, and runs on Apple silicon and Intel Mac
 
 **1. Download the installer**
 
-1. Go to the [Releases page](https://github.com/ravindudanthanarayana/luma/releases).
-2. Under the newest release, open **Assets**.
-3. Click **`Luma-1.0.0.dmg`**. It's saved to your **Downloads** folder.
+Click **[Download Luma.dmg](https://github.com/ravindudanthanarayana/luma/releases/latest/download/Luma.dmg)**. It's saved to your **Downloads** folder.
+
+You can also get it from the [website](https://ravindudanthanarayana.github.io/luma/), or from **Assets** under the newest version on the [Releases page](https://github.com/ravindudanthanarayana/luma/releases).
 
 **2. Copy Luma into Applications**
 
-1. Open **Downloads** and double-click **`Luma-1.0.0.dmg`**. A window opens with the Luma icon and an **Applications** folder.
+1. Open **Downloads** and double-click **`Luma.dmg`**. A window opens with the Luma icon and an **Applications** folder.
 2. **Drag the Luma icon onto the Applications folder**, and wait a moment while it copies.
 3. Close the window. In the Finder sidebar, click the eject button ⏏ next to **Luma**.
-4. You can now delete `Luma-1.0.0.dmg` from Downloads.
+4. You can now delete `Luma.dmg` from Downloads.
 
 **3. Open Luma the first time**
 
-This step is needed only once. Luma isn't notarized by Apple yet, so macOS asks you to confirm that you trust it.
+This step is needed only once. Luma is an independent app distributed through GitHub rather than notarized by Apple, so macOS asks you to confirm that you trust it.
+
+> Only allow a copy of Luma you downloaded from the [official releases page](https://github.com/ravindudanthanarayana/luma/releases) or the [Luma website](https://ravindudanthanarayana.github.io/luma/).
 
 1. Open **Applications** in Finder and double-click **Luma**.
 2. macOS says **"Luma" Not Opened**. Click **Done**, *not* Move to Bin.
@@ -139,7 +142,7 @@ Luma doesn't ask for any special access. The only prompt you may see is about no
 
 ### Option B: Make the installer yourself
 
-This makes the same `Luma-1.0.0.dmg` on your Mac. A copy you build yourself opens without the security step above.
+This makes the same `Luma.dmg` on your Mac. A copy you build yourself opens without the security step above.
 
 **1. Install Xcode (once)**
 
@@ -161,12 +164,12 @@ This makes the same `Luma-1.0.0.dmg` on your Mac. A copy you build yourself open
 
    ```
    ==> Done
-   DMG: …/luma/dist/Luma-1.0.0.dmg (2.3M)
+   DMG: …/luma/dist/Luma.dmg (2.3M)
    ```
 
 **3. Install it**
 
-1. Type `open dist` in the same Terminal window and press Return. Finder opens the folder that contains **`Luma-1.0.0.dmg`**.
+1. Type `open dist` in the same Terminal window and press Return. Finder opens the folder that contains **`Luma.dmg`**.
 2. Continue with [Option A, step 2](#option-a-download-and-install).
 
 > The tests start a few tiny, invisible test apps and close them again. They never touch your own apps.
@@ -196,7 +199,7 @@ In Xcode, choose the **Luma** scheme and press **⌘R**.
   ```
 
 - **Skip the tests:** `scripts/build.sh --skip-tests`
-- **Signing:** `scripts/build.sh` signs ad-hoc by default. To sign with a Developer ID and notarize, so that downloads open without the security step:
+- **Signing:** `scripts/build.sh` signs ad-hoc by default. That's how releases are built today, so no paid Apple Developer account is needed. If you have a Developer ID, the script can also sign and notarize, so that downloads open without the security step:
 
   ```bash
   xcrun notarytool store-credentials my-notary-profile    # once
@@ -432,18 +435,18 @@ Every change should keep Luma's promises: nothing closes without the user's conf
 - [x] Dark (default) and light appearance; Liquid Glass with fallbacks
 - [x] `--what-if` command-line report (text and JSON)
 - [x] Universal Release build and DMG packaging script
+- [x] First public release (v1.0.0) on GitHub Releases
+- [x] Product website on GitHub Pages
 - [x] 66 automated tests
 
 **In progress**
 
-- [ ] First public release. The DMG builds and verifies locally, but no GitHub Release has been published.
+- [ ] Testing on more Macs: macOS 14, 15 and 26, and Intel hardware. Reports are welcome.
 
 **Planned**
 
 - [ ] Choose a licence and add a `LICENSE` file
-- [ ] Developer ID signing and Apple notarization for releases
 - [ ] Replace the placeholder bundle identifier `local.luma.Luma`
-- [ ] Test on macOS 14, 15 and 26, and on Intel hardware
 - [ ] Issue labels and a code of conduct for contributors
 
 <div align="center">

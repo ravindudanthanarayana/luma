@@ -17,7 +17,8 @@ DERIVED="$BUILD_DIR/DerivedData"
 APP="$DERIVED/Build/Products/Release/$APP_NAME.app"
 DIST="$ROOT/dist"
 VERSION="$(sed -n 's/.*MARKETING_VERSION = \(.*\);/\1/p' "$ROOT/Luma.xcodeproj/project.pbxproj" | head -1)"
-DMG="$DIST/Luma-$VERSION.dmg"
+# A fixed name, so ".../releases/latest/download/Luma.dmg" always serves the newest release.
+DMG="$DIST/Luma.dmg"
 
 step() { printf '\n\033[1m==> %s\033[0m\n' "$1"; }
 
