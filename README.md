@@ -31,9 +31,8 @@ macOS already manages memory well. Luma adds visibility and control. It doesn't 
 ## Contents
 
 - [Key features](#key-features)
-- [Screenshots](#screenshots)
 - [Compatibility](#compatibility)
-- [Installation](#installation)
+- [Installation](#installation): download, build or run from Xcode
 - [Privacy and security](#privacy-and-security)
 - [Safety philosophy](#safety-philosophy)
 - [How it works](#how-it-works)
@@ -64,17 +63,6 @@ Everything in this section is implemented in the current code, and covered by th
 | **Command-line report** | `Luma --what-if` (add `--json` for JSON) prints a read-only report of what a review would list, then exits. |
 | **Offline and private** | No network code, no accounts, no analytics, no telemetry. |
 
-## Screenshots
-
-| | |
-| --- | --- |
-| **Overview (dark)**<br><img src="Documentation/screenshots/overview_dark.png" width="420" alt="Overview, dark appearance"> | **Overview (light)**<br><img src="Documentation/screenshots/overview_light.png" width="420" alt="Overview, light appearance"> |
-| **Background Apps**<br><img src="Documentation/screenshots/background_dark.png" width="420" alt="Background Apps table with the reason each app is listed"> | **Review before closing**<br><img src="Documentation/screenshots/review_dark.png" width="420" alt="Review sheet listing background apps with checkboxes"> |
-| **Protected Apps**<br><img src="Documentation/screenshots/protected_dark.png" width="420" alt="Protected Apps grouped by reason"> | **Activity**<br><img src="Documentation/screenshots/activity_dark.png" width="420" alt="Activity history with a What If entry"> |
-| **Settings**<br><img src="Documentation/screenshots/settings_dark.png" width="420" alt="Settings window, General tab"> | **Menu bar panel**<br>*Screenshot not available yet.* To add one, save it as `Documentation/screenshots/menubar_dark.png` and replace this cell. |
-
-The screenshots were taken on a development Mac, so the app lists show the apps that happened to be running there.
-
 ## Compatibility
 
 ### macOS versions
@@ -104,49 +92,142 @@ Release builds made with `scripts/build.sh` are **universal binaries**: one app 
 
 ## Installation
 
-### Option 1: DMG
+> **Looking for `Luma-1.0.0.dmg`?** It isn't in the repository's file list. Installers are attached to [**Releases**](https://github.com/ravindudanthanarayana/luma/releases) instead. If that page is empty, no release has been published yet; use [Option B](#option-b-make-the-installer-yourself) to make the installer on your own Mac. It takes about five minutes.
 
-> **No release has been published yet.** When one is, it will be on the [Releases page](https://github.com/ravindudanthanarayana/luma/releases). Until then, build the DMG yourself with `scripts/build.sh` (see below). It appears at `dist/Luma-1.0.0.dmg`.
+| Your situation | Use |
+| --- | --- |
+| There's a release on the Releases page | [Option A: Download and install](#option-a-download-and-install) |
+| No release yet, or you'd rather build it yourself | [Option B: Make the installer yourself](#option-b-make-the-installer-yourself) |
+| You're a developer and want to run it from Xcode | [Option C: Run from Xcode](#option-c-run-from-xcode) |
 
-1. Open the Luma DMG.
-2. Drag **Luma** into **Applications**.
-3. Open Luma from Applications.
-4. **The first time only:** builds are currently ad-hoc signed, not notarized by Apple, so macOS may say it can't check the app. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-5. Allow notifications if you'd like a summary after Quick Review. This is optional, and it's the only permission Luma asks for.
+Luma needs **macOS 14 Sonoma or later**, and runs on Apple silicon and Intel Macs.
 
-To uninstall, double-click **Uninstall.command** in the DMG, or delete the app and `~/Library/Application Support/Luma`.
+### Option A: Download and install
 
-### Option 2: Build from source
+**1. Download the installer**
 
-**Requirements**
+1. Go to the [Releases page](https://github.com/ravindudanthanarayana/luma/releases).
+2. Under the newest release, open **Assets**.
+3. Click **`Luma-1.0.0.dmg`**. It's saved to your **Downloads** folder.
 
-- macOS 14 or later.
-- Xcode 16 or later. The project uses Xcode 16's synchronized folder format. Developed with Xcode 27.2.
-- Swift 6: the project uses Swift 6 language mode and `swift-tools-version: 6.0`. Developed with Swift 6.4.2.
-- No third-party dependencies.
+**2. Copy Luma into Applications**
+
+1. Open **Downloads** and double-click **`Luma-1.0.0.dmg`**. A window opens with the Luma icon and an **Applications** folder.
+2. **Drag the Luma icon onto the Applications folder**, and wait a moment while it copies.
+3. Close the window. In the Finder sidebar, click the eject button ⏏ next to **Luma**.
+4. You can now delete `Luma-1.0.0.dmg` from Downloads.
+
+**3. Open Luma the first time**
+
+This step is needed only once. Luma isn't notarized by Apple yet, so macOS asks you to confirm that you trust it.
+
+1. Open **Applications** in Finder and double-click **Luma**.
+2. macOS says **"Luma" Not Opened**. Click **Done**, *not* Move to Bin.
+3. Open **System Settings** from the Apple menu, then **Privacy & Security** in the sidebar.
+4. Scroll down to the **Security** section. You'll see *"Luma" was blocked to protect your Mac.* Click **Open Anyway**.
+5. Enter your Mac password, or use Touch ID. If macOS asks again, click **Open Anyway**.
+
+From now on, Luma opens normally.
+
+> **On macOS 14 Sonoma** you can do this more quickly: Control-click Luma in Applications, choose **Open**, then click **Open** again.
+
+**4. You're done**
+
+Luma opens on the **Overview**, and its ring icon appears in the menu bar. To keep Luma in the Dock, Control-click its Dock icon and choose **Options → Keep in Dock**.
+
+Luma doesn't ask for any special access. The only prompt you may see is about notifications, the first time Quick Review has something to report. Allowing them is optional.
+
+### Option B: Make the installer yourself
+
+This makes the same `Luma-1.0.0.dmg` on your Mac. A copy you build yourself opens without the security step above.
+
+**1. Install Xcode (once)**
+
+1. Install **Xcode** from the [Mac App Store](https://apps.apple.com/app/xcode/id497799835). It's free, but large, so the download can take a while.
+2. Open Xcode once. Agree to the licence and let it install its components, then quit Xcode.
+
+**2. Build Luma**
+
+1. Open **Terminal**: press ⌘ Space, type *Terminal*, then press Return.
+2. Copy and paste these three lines, then press Return:
+
+   ```bash
+   git clone https://github.com/ravindudanthanarayana/luma.git
+   cd luma
+   scripts/build.sh
+   ```
+
+3. Wait a few minutes. The script runs Luma's tests, builds the app for Apple silicon and Intel, and makes the installer. When it's done, the last lines show the path of the DMG:
+
+   ```
+   ==> Done
+   DMG: …/luma/dist/Luma-1.0.0.dmg (2.3M)
+   ```
+
+**3. Install it**
+
+1. Type `open dist` in the same Terminal window and press Return. Finder opens the folder that contains **`Luma-1.0.0.dmg`**.
+2. Continue with [Option A, step 2](#option-a-download-and-install).
+
+> The tests start a few tiny, invisible test apps and close them again. They never touch your own apps.
+
+### Option C: Run from Xcode
 
 ```bash
 git clone https://github.com/ravindudanthanarayana/luma.git
 cd luma
-open Luma.xcodeproj        # choose the "Luma" scheme and press ⌘R
+open Luma.xcodeproj
 ```
 
-Or from the command line:
+In Xcode, choose the **Luma** scheme and press **⌘R**.
 
-```bash
-# Debug build
-xcodebuild -project Luma.xcodeproj -scheme Luma -configuration Debug build
+<details>
+<summary><b>Developer details: requirements, command-line builds, signing</b></summary>
 
-# Tests, a universal Release build, signing, then dist/Luma-<version>.dmg
-scripts/build.sh
-```
+- **Requirements:**
+  - macOS 14 or later.
+  - Xcode 16 or later; the project uses Xcode 16's synchronized folder format. Developed with Xcode 27.2.
+  - Swift 6 language mode with `swift-tools-version: 6.0`. Developed with Swift 6.4.2.
+  - No third-party dependencies.
+- **Debug build:**
 
-`scripts/build.sh` signs ad-hoc by default. To sign with a Developer ID and notarize, set `DEVELOPER_ID` and `NOTARY_PROFILE`:
+  ```bash
+  xcodebuild -project Luma.xcodeproj -scheme Luma -configuration Debug build
+  ```
 
-```bash
-xcrun notarytool store-credentials my-notary-profile    # once
-DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=my-notary-profile scripts/build.sh
-```
+- **Skip the tests:** `scripts/build.sh --skip-tests`
+- **Signing:** `scripts/build.sh` signs ad-hoc by default. To sign with a Developer ID and notarize, so that downloads open without the security step:
+
+  ```bash
+  xcrun notarytool store-credentials my-notary-profile    # once
+  DEVELOPER_ID="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=my-notary-profile scripts/build.sh
+  ```
+
+</details>
+
+### Updating
+
+Quit Luma: click its menu bar icon, then **Quit**. Then install the new version in the same way, and choose **Replace** when Finder asks. Your settings, Always Protect list and Activity are kept.
+
+### Uninstalling
+
+- **The easy way:** open the Luma DMG and double-click **Uninstall.command**. It removes the app, its settings and its data.
+- **By hand:**
+  1. If you turned on **Open at login**, turn it off in Luma's Settings.
+  2. Quit Luma.
+  3. Drag Luma from Applications to the Bin.
+  4. Delete the folder `~/Library/Application Support/Luma`. In Finder, choose **Go → Go to Folder…** and paste the path.
+
+### Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| I can't find the DMG on GitHub | Look on the [Releases page](https://github.com/ravindudanthanarayana/luma/releases), not in the file list. If it's empty, use [Option B](#option-b-make-the-installer-yourself). |
+| "Luma" Not Opened, with no Open Anyway button | Try to open Luma once first. The button appears in **Privacy & Security** only after macOS has blocked the app, and only for about an hour. |
+| "Luma is damaged and can't be opened" | Delete it, then download it again. Don't open it from inside a ZIP or a cloud folder. |
+| `git: command not found` in Terminal | Run `xcode-select --install`, follow the prompts, then try again. |
+| The build stops with an Xcode error | Open Xcode once to finish installing its components, then run `scripts/build.sh` again. |
+| I can't see Luma in the menu bar | Check that **Settings → General → Show Luma in the menu bar** is on. On a MacBook with a notch, the icon may be hidden when the menu bar is full; quit an app with a menu bar icon, or use Luma's window instead. |
 
 ## Privacy and security
 
@@ -290,7 +371,7 @@ luma/
 
 ### Prerequisites
 
-macOS 14 or later and Xcode 16 or later, as listed under [Build from source](#option-2-build-from-source). There are no package dependencies to install.
+macOS 14 or later and Xcode 16 or later, as listed under [Option C](#option-c-run-from-xcode). There are no package dependencies to install.
 
 ### Build and run
 
@@ -328,7 +409,7 @@ The tests use a mock system for the logic. The termination tests compile small t
 | Contribute code | Read **[CONTRIBUTING.md](CONTRIBUTING.md)**, open an issue to agree the approach, then send a pull request |
 | Report a security problem | Don't post details publicly; see [Security](CONTRIBUTING.md#security) |
 
-Good first areas: testing on macOS 14, 15 and 26 or on an Intel Mac, adding a menu bar screenshot, and improving the documentation.
+Good first areas: testing on macOS 14, 15 and 26 or on an Intel Mac, and improving the documentation.
 
 Every change should keep Luma's promises: nothing closes without the user's confirmation, nothing is force quit, nothing leaves the Mac, and no text promises speed or freed memory.
 
@@ -363,7 +444,6 @@ Every change should keep Luma's promises: nothing closes without the user's conf
 - [ ] Developer ID signing and Apple notarization for releases
 - [ ] Replace the placeholder bundle identifier `local.luma.Luma`
 - [ ] Test on macOS 14, 15 and 26, and on Intel hardware
-- [ ] Menu bar panel screenshot
 - [ ] Issue labels and a code of conduct for contributors
 
 <div align="center">
