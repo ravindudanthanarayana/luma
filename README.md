@@ -457,8 +457,6 @@ If Luma makes your Mac experience a little better, consider giving the project a
 It genuinely means a lot, and it helps others discover Luma too.
 
 <a href="https://github.com/ravindudanthanarayana/luma"><img src="https://img.shields.io/badge/Star_Luma_on_GitHub-3C6FD9?style=for-the-badge&logo=github&logoColor=white" alt="Star Luma on GitHub"></a>
-&nbsp;
-<a href="https://github.com/ravindudanthanarayana/luma"><img src="https://img.shields.io/github/stars/ravindudanthanarayana/luma?style=for-the-badge&label=stars&color=2b2b2f&labelColor=1c1c1e" alt="GitHub stars"></a>
 
 <sub>Thanks for being part of the journey. 💙</sub>
 
